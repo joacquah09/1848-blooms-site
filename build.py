@@ -26,6 +26,12 @@ PLACES = {'Delaware': ['Wilmington', 'Greenville', 'Middletown'],
           'New Jersey': ['Lambertville']}
 ABBR = {'Delaware': 'DE', 'Pennsylvania': 'PA', 'New Jersey': 'NJ'}
 
+# ---------- visitor tracking ----------
+# Paste the IDs here and run build.py. Empty = no tracking code on the pages.
+# Tracking only runs on the real domain, so staging previews and local copies are never counted.
+GA4_ID = ''          # Google Analytics 4 measurement ID, like 'G-AB12CD34EF'
+META_PIXEL_ID = ''   # Meta (Facebook/Instagram) pixel ID, a long number like '123456789012345'
+
 
 def _and(xs):
     return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
@@ -160,6 +166,25 @@ def _attr(tag, name):
     return tag.split(k, 1)[1].split('"', 1)[0] if k in tag else ''
 
 
+def tracking():
+    """Google Analytics 4 and Meta pixel, loaded only on the live domain. The thank-you page reports each
+    sent form as a lead (GA4 'generate_lead', Meta 'Lead') with its type: wedding, inquiry or reservation."""
+    if not (GA4_ID or META_PIXEL_ID):
+        return ''
+    ga = META = ''
+    if GA4_ID:
+        ga = (f"var s=d.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id={GA4_ID}';d.head.appendChild(s);"
+              f"w.dataLayer=w.dataLayer||[];w.gtag=function(){{w.dataLayer.push(arguments);}};w.gtag('js',new Date());w.gtag('config','{GA4_ID}');")
+    if META_PIXEL_ID:
+        META = ("!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+                "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+                "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');"
+                f"w.fbq('init','{META_PIXEL_ID}');w.fbq('track','PageView');")
+    lead = ("if(/thank-you/.test(location.pathname)){var k=new URLSearchParams(location.search).get('type')||'inquiry';"
+            "if(w.gtag)w.gtag('event','generate_lead',{form_type:k});if(w.fbq)w.fbq('track','Lead',{content_category:k});}")
+    return f"<script>(function(w,d){{if(!/(^|\\.)1848bloomsanddesigns\\.com$/.test(location.hostname))return;{ga}{META}{lead}}})(window,document);</script>\n"
+
+
 def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), full_title=None):
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     t = full_title or (SITE if fname == 'index.html' else f'{title} | {SITE}')
@@ -201,7 +226,7 @@ def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), f
 <link rel="apple-touch-icon" href="assets/favicon.png">
 {pre}
 <link rel="stylesheet" href="assets/site.css?v=21">
-{data}</head>
+{tracking()}{data}</head>
 <body>
 {header(fname)}
 <main id="main">
@@ -247,7 +272,7 @@ def wedding_modal():
         _step(4, 'Floral elements', 'What are you dreaming of?', 'Select the floral elements you&rsquo;re interested in. Choose as many as you like.', f"""
         <fieldset class="field"><legend class="sr">Which floral elements are you considering?</legend><div class="wm-cards">{_opts('floral_elements', ['Bridal Bouquet', 'Centerpieces', 'Ceremony Florals', 'Floral Installations', 'Floral Bar Experience', 'Weekly / Corporate Florals'], 'checkbox')}</div><p class="err">Choose at least one.</p></fieldset>"""),
         _step(5, 'Your investment', 'Estimated floral budget', 'Understanding your investment range allows us to design intentionally and align with your vision.', f"""
-        <fieldset class="field"><legend class="sr">Estimated floral budget</legend><div class="wm-cards wm-cards--2">{_opts('floral_budget', ['$500 to $1,000', '$1,000 to $2,500', '$2,500 to $5,000', '$5,000+'])}</div><p class="err">Choose a budget range.</p></fieldset>"""),
+        <fieldset class="field"><legend class="sr">Estimated floral budget</legend><div class="wm-cards wm-cards--2">{_opts('floral_budget', ['$2,500 to $5,000', '$5,000 to $10,000', '$10,000+', 'Under $2,500 (events and showers)'])}</div><p class="err">Choose a budget range.</p></fieldset>"""),
         _step(6, 'One final detail', 'The feeling', 'A final note to help us understand your vision more deeply.', """
         <div class="field"><label for="wm-feel">What feeling or experience do you want your florals to create?</label><textarea id="wm-feel" name="desired_feeling" rows="5" required></textarea><p class="err">Tell us a little about the feeling you want.</p></div>"""),
     ]
