@@ -29,7 +29,7 @@ ABBR = {'Delaware': 'DE', 'Pennsylvania': 'PA', 'New Jersey': 'NJ'}
 # ---------- visitor tracking ----------
 # Paste the IDs here and run build.py. Empty = no tracking code on the pages.
 # Tracking only runs on the real domain, so staging previews and local copies are never counted.
-GA4_ID = ''          # Google Analytics 4 measurement ID, like 'G-AB12CD34EF'
+GA4_ID = 'G-GBGQWLLK87'          # Google Analytics 4 measurement ID, like 'G-AB12CD34EF'
 META_PIXEL_ID = ''   # Meta (Facebook/Instagram) pixel ID, a long number like '123456789012345'
 
 
