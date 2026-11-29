@@ -227,7 +227,7 @@ def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), f
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 {pre}
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 {tracking()}{data}</head>
 <body>
 {header(fname)}
