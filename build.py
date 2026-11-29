@@ -227,7 +227,7 @@ def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), f
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 {pre}
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 {tracking()}{data}</head>
 <body>
 {header(fname)}
@@ -236,7 +236,7 @@ def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), f
 </main>
 {footer()}
 {wedding_modal()}
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
 ''')
@@ -746,23 +746,32 @@ P = [
     ('arch-pampas', 'weddings', 'A wooden triangle ceremony arch dressed with pampas grass and dried flowers'),
     ('flatlay-suite', 'details weddings', 'An invitation suite flat lay with a ring box and soft blooms'),
     ('pastel-table-a', 'events', 'A pink and cream table with a tall pastel arrangement and a taper candle'),
+    ('welcome-sign-barn', 'weddings details', 'A wedding welcome sign with white flowers and greenery inside a stone barn venue'),
     ('couple-window', 'weddings', 'A bride and groom sharing a quiet moment at a window, her bouquet in hand'),
+    ('bouquet-white-pedestal', 'bouquets weddings', 'An all-white bridal bouquet of ranunculus, roses, scabiosa and bellflowers on a stone pedestal'),
     ('tablescape-citrus', 'events details', 'A centerpiece of orange roses and yellow blooms on a linen-covered table'),
     ('bouquet-white-b', 'bouquets', 'A white bouquet of roses and wildflowers with greenery'),
     ('reception-lights', 'events weddings', 'A reception table beneath string lights with a pampas and rose centerpiece'),
+    ('lounge-reserved', 'events details', 'A low arrangement of toffee roses, zinnias and cosmos on a gold lounge table with a reserved sign'),
     ('ladder-daisies', 'floral-bar', 'Daisies and cosmos in a woven basket beside a wooden ladder'),
     ('bouquet-ribbon', 'bouquets', 'A pastel and coral bouquet tied with a rust-colored ribbon'),
+    ('bouquet-stone-door', 'bouquets weddings', 'A white rose and freesia bouquet in front of an arched wooden door in a stone wall'),
     ('flatlay-blue', 'details', 'Blush invitation cards with pale blue ribbon and delphinium'),
     ('arch-willow', 'weddings', 'A wooden ceremony pergola draped with white fabric and flowers beneath a willow tree'),
+    ('vase-ginger-jar', 'events details', 'Yellow roses, craspedia and blue delphinium in a blue and white ginger jar'),
     ('bowl-window', 'details events', 'A white footed bowl of yellow, peach and pink flowers on a window ledge'),
     ('basket-walk', 'floral-bar', 'A woman in a white dress carrying a striped basket of wildflowers'),
     ('couple-bouquet', 'weddings', 'A bride seated with a white bouquet beside her groom'),
+    ('vase-wildflower', 'bouquets events', 'A garden-style arrangement of orange zinnias, purple delphinium and cream roses outdoors'),
     ('bouquet-anthurium', 'bouquets', 'A bouquet with green anthurium, white roses and a cream ribbon'),
     ('tablescape-detail', 'details events', 'A closeup of a tablescape with roses, glassware and a place card'),
     ('installation-ladders', 'events', 'A hanging floral installation above two wooden ladders with small vases'),
+    ('bouquet-dried-roses', 'bouquets weddings', 'A closeup of white garden roses with bunny tails and dried grasses'),
     ('pastel-closeup', 'details events', 'A closeup of pink roses and blue glassware on a pastel table'),
     ('bouquet-marble', 'bouquets', 'A white bouquet tied with trailing ribbon on a marble stool'),
+    ('vase-garden-roses', 'bouquets events', 'Pink garden roses, coral ranunculus and yellow poppies in a glass vase'),
     ('invitations-pink', 'details', 'Blush wedding invitations with a ring box and yellow craspedia'),
+    ('compote-pastel', 'events details', 'A small pastel arrangement of pink roses, yellow ranunculus and blue delphinium in a white compote'),
     ('ladder-basket', 'floral-bar', 'A woven basket of wildflowers on a wooden ladder'),
 ]
 shots = ''.join(f'<button type="button" class="shot" data-cat="{c}" aria-label="View larger: {html.escape(a)}">{im(n, a, sizes='(max-width: 900px) 50vw, 33vw')}</button>' for n, c, a in P)
