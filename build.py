@@ -39,6 +39,8 @@ def _and(xs):
 
 # "Wilmington, Greenville and Middletown, DE; Philadelphia, Kennett Square, Doylestown and New Hope, PA; and Lambertville, NJ"
 TOWNS = '; '.join(('and ' if i == len(PLACES) - 1 else '') + f'{_and(t)}, {ABBR[st]}' for i, (st, t) in enumerate(PLACES.items()))
+# Same towns written out in full for the home page, e.g. 'Wilmington, Greenville and Middletown in Delaware; ...'
+TOWNS_IN = '; '.join(('and ' if i == len(PLACES) - 1 else '') + f'{_and(t)} in {st}' for i, (st, t) in enumerate(PLACES.items()))
 PAGES = []   # (filename, noindex) collected for sitemap.xml
 
 
@@ -363,7 +365,8 @@ home = f'''
   <div class="wrap">
     <h2 class="dsp">Thoughtful design. Intentional details. Unforgettable moments.</h2>
     <span class="rule"></span>
-    <p>We design florals for weddings, private events and hands-on gatherings across Delaware, Pennsylvania and New Jersey, including {TOWNS}. Each one starts with the room, the season and the people who will fill it, then gets built stem by stem.</p>
+    <p>We design flowers for weddings and private events, and host hands-on floral workshops, across Delaware, Pennsylvania, New Jersey and the surrounding areas. Our service area includes, but is not limited to, {TOWNS_IN}.</p>
+    <p>Every design starts with the room, the season and the people who will fill it, then gets built stem by stem.</p>
     <div class="btn-row"><a class="btn" href="services.html">Explore offerings</a></div>
   </div>
 </section>
