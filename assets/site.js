@@ -135,7 +135,7 @@
     var lbImg = $('img', lb), lbCap = $('.lb__cap', lb);
     var idx = 0;
     var visible = function () { return shots.filter(function (s) { return !s.hidden; }); };
-    var show = function (i) {
+    var lbShow = function (i) {
       var list = visible();
       if (!list.length) return;
       idx = (i + list.length) % list.length;
@@ -146,17 +146,17 @@
     };
     shots.forEach(function (s) {
       s.addEventListener('click', function () {
-        show(visible().indexOf(s));
+        lbShow(visible().indexOf(s));
         if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
       });
     });
-    $('.pv', lb).addEventListener('click', function () { show(idx - 1); });
-    $('.nx', lb).addEventListener('click', function () { show(idx + 1); });
+    $('.pv', lb).addEventListener('click', function () { lbShow(idx - 1); });
+    $('.nx', lb).addEventListener('click', function () { lbShow(idx + 1); });
     $('.x', lb).addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb__in')) lb.close(); });
     lb.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') lbShow(idx - 1);
+      if (e.key === 'ArrowRight') lbShow(idx + 1);
     });
   }
 

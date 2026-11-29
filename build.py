@@ -236,7 +236,7 @@ def page(fname, title, desc, body, noindex=False, og='home-banner', schema=(), f
 </main>
 {footer()}
 {wedding_modal()}
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
 ''')
